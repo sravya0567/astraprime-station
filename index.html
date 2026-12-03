@@ -111,10 +111,16 @@ nav{padding-right:130px}
 </style>
 </head>
 <body>
-<nav id="nav"><a href="#vision">Vision</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a href="#about">About</a></nav>
 <button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="spanel">⚙ Settings</button>
 <div id="spanel" hidden>
   <h2>Settings</h2>
+  <a href="#vision">Vision</a>
+  <a href="#team">Founder</a>
+  <a href="#updates">Updates</a>
+  <a href="#investors">Investors</a>
+  <a href="#partners">Partnerships</a>
+  <a href="#contact">Contact</a>
+  <a href="#about">About</a>
   <details><summary>Terms &amp; Conditions</summary><ul>
     <li><b>General information.</b> This website provides general information about AstraPrime Station (ASP). Content is shared in good faith and may change as the company develops.</li>
     <li><b>Project status.</b> Projects, models and documentation are conceptual or research-based unless clearly stated otherwise. Nothing on this website describes operational spacecraft, satellites or orbital infrastructure.</li>
@@ -128,8 +134,6 @@ nav{padding-right:130px}
     <li><b>Third parties.</b> This website loads fonts from Google Fonts.</li>
     <li><b>Questions or removal.</b> Write to astraprimestation@gmail.com.</li>
   </ul></details>
-  <a href="#contact">Contact</a>
-  <label><input type="checkbox" id="calm"> Reduce animations</label>
 </div>
 <div class="hero">
   <div class="bg" role="img" aria-label="Astronaut above Earth at sunrise (illustrative image)"></div>
@@ -255,9 +259,6 @@ document.getElementById('cf').addEventListener('submit',async function(e){
 </script>
 <script>
 (function(){
-var nav=document.getElementById('nav');
-function sc(){nav.classList.toggle('on',scrollY>innerHeight*.8);}
-addEventListener('scroll',sc);sc();
 Array.prototype.forEach.call(document.querySelectorAll('[data-type]'),function(b){
   b.addEventListener('click',function(){
     var s=document.getElementById('ftype');s.value=b.getAttribute('data-type');
@@ -284,10 +285,7 @@ NEWS.forEach(function(n){
 </script>
 <script>
 (function(){
-var g=document.getElementById('gear'),p=document.getElementById('spanel'),c=document.getElementById('calm');
-function set(on){document.documentElement.classList.toggle('calm',on);}
-try{if(localStorage.getItem('asp-calm')==='1'){c.checked=true;set(true);}}catch(e){}
-c.addEventListener('change',function(){set(c.checked);try{localStorage.setItem('asp-calm',c.checked?'1':'0');}catch(e){}});
+var g=document.getElementById('gear'),p=document.getElementById('spanel');
 function show(o){p.hidden=!o;g.setAttribute('aria-expanded',o?'true':'false');}
 g.addEventListener('click',function(e){e.stopPropagation();show(p.hidden);});
 p.addEventListener('click',function(e){e.stopPropagation();if(e.target.tagName==='A')show(false);});
