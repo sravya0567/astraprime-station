@@ -107,7 +107,7 @@ nav{padding-right:130px}
 </style>
 </head>
 <body>
-<nav id="nav"><a href="#vision">Vision</a><a href="#focus">Focus</a><a href="#rd">R&amp;D</a><a href="#projects">Projects</a><a href="#mission">Mission Before the Machine</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#vision">Vision</a><a href="#projects">Projects</a><a href="#mission">Mission Before the Machine</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a href="#about">About</a></nav>
 <button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="spanel">⚙ Settings</button>
 <div id="spanel" hidden>
   <h2>Settings</h2>
@@ -153,25 +153,6 @@ nav{padding-right:130px}
     <li>Establish AstraPrime as a globally recognized space technology company.</li>
   </ul>
 </div></section>
-<section class="fa" id="focus"><div class="wrap">
-  <h2>Core Areas of Focus</h2>
-  <p class="note">Ten areas of research interest. They describe where we are looking, not operational technology.</p>
-  <div class="grid" id="grid"></div>
-</div></section>
-<section class="fa" id="rd"><div class="wrap">
-  <h2>Research &amp; Development</h2>
-  <p class="note">Research documentation and technical diagrams will be published here as they become available.</p>
-  <div class="grid">
-    <div class="tile">Spacecraft engineering research</div>
-    <div class="tile">Satellite technology</div>
-    <div class="tile">Orbital mechanics</div>
-    <div class="tile">Space robotics</div>
-    <div class="tile">Space transportation</div>
-    <div class="tile">Space manufacturing</div>
-    <div class="tile">Sustainable space technologies</div>
-    <div class="tile">Future orbital infrastructure</div>
-  </div>
-</div></section>
 <section class="fa" id="projects"><div class="wrap">
   <h2>Projects</h2>
   <p class="note">Each project shows its actual development status. These are research and concept work, not operational technology.</p>
@@ -204,7 +185,7 @@ nav{padding-right:130px}
 <section class="rm" id="investors"><div class="wrap">
   <h2>Investor Relations</h2>
   <p>AstraPrime Station is an emerging space technology startup with a long-term ambition to contribute to spacecraft development, satellite technology and private orbital infrastructure.</p>
-  <p>Our business objective, technology focus areas, roadmap and current research are set out in Our Vision, Core Areas of Focus and Projects above.</p>
+  <p>Our business objective and current research are set out in Our Vision and Projects above.</p>
   <div class="box"><b>Investment opportunities</b><p style="margin:8px 0 0">Opportunities described here are proposed. They are not secured funding or an active investment round. Please send an enquiry to discuss them.</p></div>
   <div class="row"><button class="btn main" data-type="Investor enquiry">Send investor enquiry</button><button class="btn" disabled>Company presentation (coming soon)</button></div>
 </div></section>
@@ -264,27 +245,6 @@ nav{padding-right:130px}
 </div></section>
 <footer><a href="#terms">Terms &amp; Conditions</a> · <a href="#privacy">Privacy Policy</a><br>astraprimestation.com · <a href="mailto:astraprimestation@gmail.com">astraprimestation@gmail.com</a></footer>
 <div id="toast">This page is coming in the next step.</div>
-<script>
-(function(){
-var A=[
-['Spacecraft Development','Spacecraft carry crews, cargo and instruments beyond Earth, so they underpin every other space activity.','Lightweight structures, efficient propulsion, reliable avionics and life-support systems.','Early-stage engineering research and feasibility studies on spacecraft design.'],
-['Satellite Technology','Satellites provide communication, navigation, Earth observation and scientific data.','Small satellite platforms, better sensors and longer-lived components.','Conceptual satellite designs and a clear understanding of satellite subsystems.'],
-['Orbital Infrastructure','Stations, servicing and support systems make long-term activity in orbit possible.','Modular structures, on-orbit assembly and servicing, power and thermal management.','Research into how future orbital infrastructure could be structured.'],
-['Space Exploration','Exploration drives scientific discovery and pushes technology forward.','Better mission planning, navigation and autonomous operation.','Studying exploration architectures and the technologies they depend on.'],
-['Space Sustainability','Orbits are shared and increasingly crowded, and debris threatens future missions.','Debris mitigation, end-of-life disposal and responsible design practices.','Considering sustainability from the start of every design study.'],
-['Space Research & Development','Research turns ideas into validated engineering.','Simulation, materials testing and systems analysis.','Building technical documentation and feasibility reports.'],
-['Space Robotics','Robots can inspect, assemble and repair where people cannot easily go.','Robotic arms, autonomous servicing and in-orbit assembly.','Research on robotics for future orbital operations.'],
-['Private Space Stations','Commercial stations could widen access to orbit for research and industry.','Modular habitats, shared services and cost-reducing designs.','Concept-level study of a private orbital station. It is not an operating facility.'],
-['Space Transportation Systems','Reliable, affordable access to orbit limits what is possible in space.','Reusable systems, efficient propulsion and in-space transfer.','Research into transportation systems that could support future infrastructure.'],
-['Space Manufacturing','Making things in space can reduce how much must be launched from Earth.','In-orbit fabrication, material processing and recycling.','Exploring sustainable space manufacturing concepts.']];
-var g=document.getElementById('grid');
-A.forEach(function(a){
-  var d=document.createElement('details');d.className='card';
-  d.innerHTML='<summary>'+a[0]+'</summary><div class="bd"><h4>Why it matters</h4><p>'+a[1]+'</p><h4>Technology opportunities</h4><p>'+a[2]+'</p><h4>ASP research interest</h4><p>'+a[3]+'</p></div>';
-  g.appendChild(d);
-});
-})();
-</script>
 <script>
 (function(){
 var hints={'General enquiry':'General questions about AstraPrime Station.','Investor enquiry':'Investor enquiries are about proposed opportunities. They are not an offer of securities or an active funding round.','Partnership enquiry':'For aerospace companies, research institutions, universities and agencies interested in collaborating.'};
