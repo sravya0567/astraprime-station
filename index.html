@@ -79,6 +79,16 @@ nav a:hover{color:var(--white)}
 .box{border:1px solid var(--blue);border-radius:14px;padding:18px 22px;background:rgba(47,140,255,.08);margin:18px 0}
 .btn[disabled]{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+nav{padding-right:130px}
+#gear{position:fixed;z-index:7;top:calc(10px + env(safe-area-inset-top,0px));right:14px;font:inherit;font-size:13px;color:var(--white);background:rgba(2,4,10,.7);border:1px solid var(--silver);border-radius:999px;padding:7px 14px;cursor:pointer}
+#gear:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+#spanel{position:fixed;z-index:7;top:calc(56px + env(safe-area-inset-top,0px));right:14px;width:min(280px,calc(100vw - 28px));background:#05080f;border:1px solid #24335f;border-radius:14px;padding:16px 18px;font-size:14px}
+#spanel[hidden]{display:none}
+#spanel h2{font-size:15px;margin:0 0 10px}
+#spanel a{display:block;color:var(--white);padding:6px 0;text-decoration:none}
+#spanel a:hover{color:var(--blue)}
+#spanel label{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--silver)}
+.calm,.calm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:560px){.stg span{display:none}}
 @media (prefers-reduced-motion:reduce){.logo,.reveal{transition:none}}
 
@@ -98,6 +108,14 @@ nav a:hover{color:var(--white)}
 </head>
 <body>
 <nav id="nav"><a href="#about">About</a><a href="#vision">Vision</a><a href="#focus">Focus</a><a href="#rd">R&amp;D</a><a href="#projects">Projects</a><a href="#mission">Mission Before the Machine</a><a href="#roadmap">Roadmap</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav>
+<button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="spanel">⚙ Settings</button>
+<div id="spanel" hidden>
+  <h2>Settings</h2>
+  <a href="#terms">Terms &amp; Conditions</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#contact">Contact</a>
+  <label><input type="checkbox" id="calm"> Reduce animations</label>
+</div>
 <div class="hero">
   <div class="bg" role="img" aria-label="Astronaut above Earth at sunrise (illustrative image)"></div>
   <div class="reveal on" id="rev">
@@ -363,6 +381,19 @@ NEWS.forEach(function(n){
   var c=document.createElement('small');c.textContent=n.x;
   d.appendChild(a);d.appendChild(b);d.appendChild(c);g.appendChild(d);
 });
+})();
+</script>
+<script>
+(function(){
+var g=document.getElementById('gear'),p=document.getElementById('spanel'),c=document.getElementById('calm');
+function set(on){document.documentElement.classList.toggle('calm',on);}
+try{if(localStorage.getItem('asp-calm')==='1'){c.checked=true;set(true);}}catch(e){}
+c.addEventListener('change',function(){set(c.checked);try{localStorage.setItem('asp-calm',c.checked?'1':'0');}catch(e){}});
+function show(o){p.hidden=!o;g.setAttribute('aria-expanded',o?'true':'false');}
+g.addEventListener('click',function(e){e.stopPropagation();show(p.hidden);});
+p.addEventListener('click',function(e){e.stopPropagation();if(e.target.tagName==='A')show(false);});
+document.addEventListener('click',function(){show(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){show(false);g.focus();}});
 })();
 </script>
 </body>
