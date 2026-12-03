@@ -70,11 +70,21 @@ details.card[open]{border-color:var(--blue);grid-column:1/-1}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 .tile{border:1px solid #24335f;border-radius:14px;padding:16px 18px;background:rgba(2,4,10,.5);font-size:15px;font-weight:600}
 .tile small{display:block;font-weight:300;color:var(--silver);font-size:13px;margin-top:2px}
+html{scroll-padding-top:60px}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(2,4,10,.88);backdrop-filter:blur(8px);padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;gap:20px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #24335f;transform:translateY(-100%);transition:transform .3s}
+nav.on{transform:none}
+nav a{color:var(--silver);text-decoration:none;font-size:14px;flex:none}
+nav a:hover{color:var(--white)}
+.st{font-size:12px;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:1px 10px;margin-left:8px;font-weight:400;white-space:nowrap}
+.box{border:1px solid var(--blue);border-radius:14px;padding:18px 22px;background:rgba(47,140,255,.08);margin:18px 0}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 @media(max-width:560px){.stg span{display:none}}
 @media (prefers-reduced-motion:reduce){.logo,.reveal{transition:none}}
 </style>
 </head>
 <body>
+<nav id="nav"><a href="#about">About</a><a href="#vision">Vision</a><a href="#focus">Focus</a><a href="#rd">R&amp;D</a><a href="#projects">Projects</a><a href="#mission">Mission Before the Machine</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav>
 <canvas id="c"></canvas>
 <div class="hero">
   <button class="btn" id="skip">Skip intro</button>
@@ -85,8 +95,8 @@ details.card[open]{border-color:var(--blue);grid-column:1/-1}
     <p class="intro">AstraPrime Station is an emerging space research and technology venture focused on innovation, exploration and orbital infrastructure.</p>
     <div class="btns">
       <a class="btn main" href="#vision">Explore Our Vision</a>
-      <button class="btn soon">Discover Our Projects</button>
-      <button class="btn soon">Join Our Mission</button>
+      <a class="btn" href="#projects">Discover Our Projects</a>
+      <a class="btn" href="#partners">Join Our Mission</a>
     </div>
   </div>
   <div id="cap">Liftoff</div>
@@ -148,6 +158,26 @@ details.card[open]{border-color:var(--blue);grid-column:1/-1}
     <div class="tile">Future orbital infrastructure</div>
   </div>
 </div></section>
+<section class="fa" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="note">Each project shows its actual development status. These are research and concept work, not operational technology.</p>
+  <div class="grid">
+    <details class="card"><summary>Conceptual Satellite Designs<span class="st">Concept</span></summary><div class="bd"><p>Design studies of satellite concepts and their subsystems. These are design concepts, not operational satellites.</p></div></details>
+    <details class="card"><summary>Spacecraft Development Research<span class="st">Research</span></summary><div class="bd"><p>Early research and feasibility studies on spacecraft engineering.</p></div></details>
+    <details class="card"><summary>Private Space Station Concept<span class="st">Concept</span></summary><div class="bd"><p>Concept-level exploration of what a private orbital station could look like. It is an idea under study, not an operating facility.</p></div></details>
+    <details class="card"><summary>Orbital Infrastructure Research<span class="st">Research</span></summary><div class="bd"><p>Research into the structures, services and support systems that future orbital infrastructure would need.</p></div></details>
+    <details class="card"><summary>Space Robotics Research<span class="st">Research</span></summary><div class="bd"><p>Research on robotics for inspection, assembly and servicing in orbit.</p></div></details>
+    <details class="card"><summary>Mission Before the Machine<span class="st">Planned</span></summary><div class="bd"><p>Our educational initiative introducing students and enthusiasts to the fundamentals of space technology. See the section below.</p></div></details>
+  </div>
+</div></section>
+<section class="fa" id="mission"><div class="wrap">
+  <h2>Mission Before the Machine</h2>
+  <p>An educational initiative that introduces students and enthusiasts to the fundamentals of space technology. Lessons and PDFs will appear here as they are published.</p>
+  <div class="grid">
+    <div class="tile">Daily space technology lessons</div><div class="tile">Educational PDFs</div><div class="tile">Satellite fundamentals</div><div class="tile">Spacecraft systems</div>
+    <div class="tile">Spacecraft operations</div><div class="tile">Orbital mechanics</div><div class="tile">Space station engineering</div><div class="tile">Space sustainability</div>
+  </div>
+</div></section>
 <section class="rm" id="roadmap"><div class="wrap">
   <h2>Development Roadmap</h2>
   <p class="note">Our planned direction in four stages. Later stages are goals, not completed milestones.</p>
@@ -167,6 +197,29 @@ details.card[open]{border-color:var(--blue);grid-column:1/-1}
     <div class="tile">Interns</div>
     <div class="tile">Collaborators</div>
   </div>
+</div></section>
+<section class="rm" id="investors"><div class="wrap">
+  <h2>Investor Relations</h2>
+  <p>AstraPrime Station is an emerging space technology startup with a long-term ambition to contribute to spacecraft development, satellite technology and private orbital infrastructure.</p>
+  <h3>Business objective</h3>
+  <p>To establish a complete private space infrastructure company covering spacecraft, satellites and orbital stations.</p>
+  <h3>Technology focus</h3>
+  <p>Ten core areas, from spacecraft and satellites to orbital infrastructure and space manufacturing. See Core Areas of Focus above.</p>
+  <h3>Roadmap and current research</h3>
+  <p>We are at the Foundation stage. Current work is research and concept studies, listed under Projects above.</p>
+  <h3>Long-term ambition</h3>
+  <p>Private orbital infrastructure, space transportation and manufacturing capabilities, built in stages.</p>
+  <div class="box"><b>Investment opportunities</b><p style="margin:8px 0 0">Opportunities described here are proposed. They are not secured funding or an active investment round. Please send an enquiry to discuss them.</p></div>
+  <div class="row"><button class="btn main" data-type="Investor enquiry">Send investor enquiry</button><button class="btn" disabled>Company presentation (coming soon)</button></div>
+</div></section>
+<section class="rm" id="partners"><div class="wrap">
+  <h2>Partnerships</h2>
+  <p>We welcome conversations about collaboration with:</p>
+  <div class="grid">
+    <div class="tile">Aerospace companies</div><div class="tile">Research institutions</div><div class="tile">Universities</div><div class="tile">Engineering organizations</div>
+    <div class="tile">Technology companies</div><div class="tile">Government and space agencies</div><div class="tile">International organizations</div>
+  </div>
+  <div class="row"><button class="btn main" data-type="Partnership enquiry">Send partnership enquiry</button></div>
 </div></section>
 <section class="ct" id="contact"><div class="wrap">
   <h2>Contact</h2>
@@ -275,7 +328,7 @@ function tick(now){
   flame.visible=core.visible=fl;
   if(fl){var r=pw*(1+Math.random()*.5);flame.scale.set(1,r,1);core.scale.set(1,r,1);glow.intensity=pw*2;}
   // station
-  if(T>10.5){st.visible=true;var kk=ease((T-10.5)/6);st.position.set(7+(1-kk)*22,1+(1-kk)*7,-18-(1-kk)*100);st.rotation.y+=.25*dt;}
+  if(T>10.5){st.visible=true;var kk=ease((T-10.5)/6);var fx=9.2*camera.aspect;st.position.set(fx+(1-kk)*22,-9+(1-kk)*14,-30-(1-kk)*90);st.rotation.y+=.25*dt;}
   // captions + reveal
   cap.textContent=T<3?'Liftoff':T<8?'Ascending through the atmosphere':T<11?'Travelling through space':'Orbital station in view';
   cap.style.opacity=T<16?1:0;
@@ -359,6 +412,20 @@ document.getElementById('cf').addEventListener('submit',async function(e){
   a.href='mailto:astraprimestation@gmail.com?subject='+encodeURIComponent('[ASP] '+t.value)+'&body='+encodeURIComponent(body);
   a.click();
   n.textContent='Your email app should open with the enquiry ready to send. If not, write to astraprimestation@gmail.com.';
+});
+})();
+</script>
+<script>
+(function(){
+var nav=document.getElementById('nav');
+function sc(){nav.classList.toggle('on',scrollY>innerHeight*.8);}
+addEventListener('scroll',sc);sc();
+Array.prototype.forEach.call(document.querySelectorAll('[data-type]'),function(b){
+  b.addEventListener('click',function(){
+    var s=document.getElementById('ftype');s.value=b.getAttribute('data-type');
+    s.dispatchEvent(new Event('change'));
+    document.getElementById('contact').scrollIntoView();
+  });
 });
 })();
 </script>
