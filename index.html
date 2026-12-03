@@ -84,6 +84,10 @@ nav{padding-right:130px}
 #gear:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 #spanel{position:fixed;z-index:7;top:calc(56px + env(safe-area-inset-top,0px));right:14px;width:min(280px,calc(100vw - 28px));background:#05080f;border:1px solid #24335f;border-radius:14px;padding:16px 18px;font-size:14px}
 #spanel[hidden]{display:none}
+#spanel{max-height:calc(100vh - 80px);overflow-y:auto;width:min(340px,calc(100vw - 28px))}
+#spanel summary{cursor:pointer;padding:6px 0}
+#spanel ul{padding-left:18px;margin:6px 0 10px;font-size:13px;color:var(--silver)}
+#spanel li{margin:8px 0}
 #spanel h2{font-size:15px;margin:0 0 10px}
 #spanel a{display:block;color:var(--white);padding:6px 0;text-decoration:none}
 #spanel a:hover{color:var(--blue)}
@@ -107,12 +111,23 @@ nav{padding-right:130px}
 </style>
 </head>
 <body>
-<nav id="nav"><a href="#vision">Vision</a><a href="#projects">Projects</a><a href="#mission">Mission Before the Machine</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#vision">Vision</a><a href="#updates">Updates</a><a href="#team">Founder</a><a href="#investors">Investors</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a href="#about">About</a></nav>
 <button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="spanel">⚙ Settings</button>
 <div id="spanel" hidden>
   <h2>Settings</h2>
-  <a href="#terms">Terms &amp; Conditions</a>
-  <a href="#privacy">Privacy Policy</a>
+  <details><summary>Terms &amp; Conditions</summary><ul>
+    <li><b>General information.</b> This website provides general information about AstraPrime Station (ASP). Content is shared in good faith and may change as the company develops.</li>
+    <li><b>Project status.</b> Projects, models and documentation are conceptual or research-based unless clearly stated otherwise. Nothing on this website describes operational spacecraft, satellites or orbital infrastructure.</li>
+    <li><b>No investment offer.</b> Nothing here is an offer of securities, a solicitation of investment or financial advice. Proposed opportunities are not secured funding or an active investment round.</li>
+    <li><b>Images.</b> Some images are illustrative and do not depict ASP technology.</li>
+    <li><b>Intellectual property.</b> The AstraPrime Station name, logo and original content belong to AstraPrime Station. Please do not reuse them without permission.</li>
+  </ul></details>
+  <details><summary>Privacy Policy</summary><ul>
+    <li><b>What we collect.</b> Only what you type into the contact form: your name, email address and message.</li>
+    <li><b>How we use it.</b> Only to reply to your enquiry. We do not sell personal information.</li>
+    <li><b>Third parties.</b> This website loads fonts from Google Fonts.</li>
+    <li><b>Questions or removal.</b> Write to astraprimestation@gmail.com.</li>
+  </ul></details>
   <a href="#contact">Contact</a>
   <label><input type="checkbox" id="calm"> Reduce animations</label>
 </div>
@@ -125,7 +140,6 @@ nav{padding-right:130px}
     <p class="intro">AstraPrime Station is an emerging space research and technology venture focused on innovation, exploration and orbital infrastructure.</p>
     <div class="btns">
       <a class="btn main" href="#vision">Explore Our Vision</a>
-      <a class="btn" href="#projects">Discover Our Projects</a>
       <a class="btn" href="#partners">Join Our Mission</a>
     </div>
   </div>
@@ -153,26 +167,6 @@ nav{padding-right:130px}
     <li>Establish AstraPrime as a globally recognized space technology company.</li>
   </ul>
 </div></section>
-<section class="fa" id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="note">Each project shows its actual development status. These are research and concept work, not operational technology.</p>
-  <div class="grid">
-    <details class="card"><summary>Conceptual Satellite Designs<span class="st">Concept</span></summary><div class="bd"><p>Design studies of satellite concepts and their subsystems. These are design concepts, not operational satellites.</p></div></details>
-    <details class="card"><summary>Spacecraft Development Research<span class="st">Research</span></summary><div class="bd"><p>Early research and feasibility studies on spacecraft engineering.</p></div></details>
-    <details class="card"><summary>Private Space Station Concept<span class="st">Concept</span></summary><div class="bd"><p>Concept-level exploration of what a private orbital station could look like. It is an idea under study, not an operating facility.</p></div></details>
-    <details class="card"><summary>Orbital Infrastructure Research<span class="st">Research</span></summary><div class="bd"><p>Research into the structures, services and support systems that future orbital infrastructure would need.</p></div></details>
-    <details class="card"><summary>Space Robotics Research<span class="st">Research</span></summary><div class="bd"><p>Research on robotics for inspection, assembly and servicing in orbit.</p></div></details>
-    <details class="card"><summary>Mission Before the Machine<span class="st">Planned</span></summary><div class="bd"><p>Our educational initiative introducing students and enthusiasts to the fundamentals of space technology. See the section below.</p></div></details>
-  </div>
-</div></section>
-<section class="fa" id="mission"><div class="wrap">
-  <h2>Mission Before the Machine</h2>
-  <p>An educational initiative that introduces students and enthusiasts to the fundamentals of space technology. Lessons and PDFs will appear here as they are published.</p>
-  <div class="grid">
-    <div class="tile">Daily space technology lessons</div><div class="tile">Educational PDFs</div><div class="tile">Satellite fundamentals</div><div class="tile">Spacecraft systems</div>
-    <div class="tile">Spacecraft operations</div><div class="tile">Orbital mechanics</div><div class="tile">Space station engineering</div><div class="tile">Space sustainability</div>
-  </div>
-</div></section>
 <section class="rm" id="team"><div class="wrap">
   <h2>Founder</h2>
   <div class="grid"><div class="tile">Charan Reddy<small>Founder</small></div></div>
@@ -185,7 +179,7 @@ nav{padding-right:130px}
 <section class="rm" id="investors"><div class="wrap">
   <h2>Investor Relations</h2>
   <p>AstraPrime Station is an emerging space technology startup with a long-term ambition to contribute to spacecraft development, satellite technology and private orbital infrastructure.</p>
-  <p>Our business objective and current research are set out in Our Vision and Projects above.</p>
+  <p>Our business objective is set out in Our Vision above.</p>
   <div class="box"><b>Investment opportunities</b><p style="margin:8px 0 0">Opportunities described here are proposed. They are not secured funding or an active investment round. Please send an enquiry to discuss them.</p></div>
   <div class="row"><button class="btn main" data-type="Investor enquiry">Send investor enquiry</button><button class="btn" disabled>Company presentation (coming soon)</button></div>
 </div></section>
@@ -224,26 +218,7 @@ nav{padding-right:130px}
   <h3>Core objectives</h3>
   <p>Our primary objective is to establish a complete private space infrastructure company covering spacecraft, satellites and orbital stations. Our long-term goals are set out under Our Vision.</p>
 </div></section>
-<section class="rm" id="terms"><div class="wrap">
-  <h2>Terms &amp; Conditions</h2>
-  <ul>
-    <li><b>General information.</b> This website provides general information about AstraPrime Station (ASP). Content is shared in good faith and may change as the company develops.</li>
-    <li><b>Project status.</b> Projects, models and documentation are conceptual or research-based unless clearly stated otherwise. Nothing on this website describes operational spacecraft, satellites or orbital infrastructure.</li>
-    <li><b>No investment offer.</b> Nothing here is an offer of securities, a solicitation of investment or financial advice. Proposed opportunities are not secured funding or an active investment round.</li>
-    <li><b>Images.</b> Some images are illustrative and do not depict ASP technology.</li>
-    <li><b>Intellectual property.</b> The AstraPrime Station name, logo and original content belong to AstraPrime Station. Please do not reuse them without permission.</li>
-  </ul>
-</div></section>
-<section class="rm" id="privacy"><div class="wrap">
-  <h2>Privacy Policy</h2>
-  <ul>
-    <li><b>What we collect.</b> Only what you type into the contact form: your name, email address and message.</li>
-    <li><b>How we use it.</b> Only to reply to your enquiry. We do not sell personal information.</li>
-    <li><b>Third parties.</b> This website loads fonts from Google Fonts.</li>
-    <li><b>Questions or removal.</b> Write to astraprimestation@gmail.com.</li>
-  </ul>
-</div></section>
-<footer><a href="#terms">Terms &amp; Conditions</a> · <a href="#privacy">Privacy Policy</a><br>astraprimestation.com · <a href="mailto:astraprimestation@gmail.com">astraprimestation@gmail.com</a></footer>
+<footer>astraprimestation.com · <a href="mailto:astraprimestation@gmail.com">astraprimestation@gmail.com</a></footer>
 <div id="toast">This page is coming in the next step.</div>
 <script>
 (function(){
